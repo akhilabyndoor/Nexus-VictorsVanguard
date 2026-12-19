@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07121e">
+  <title>NEXUS · Phase 1</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="mark" aria-hidden="true">◉</div><div><h1>NEXUS</h1><p>Multiverse stability laboratory</p></div></div>
+  <div class="header-info"><span class="live-dot"></span><span id="runStatus">SIMULATION PAUSED</span><span class="phase">PHASE 1</span></div>
+</header>
+<main>
+  <section class="stats" aria-label="Simulation summary">
+    <div class="stat"><span>MONITORED UNIVERSES</span><strong id="count">6</strong><small>2D dimensional plane</small></div>
+    <div class="stat"><span>MEAN STABILITY</span><strong id="meanStability">—</strong><small>Universe stability index</small></div>
+    <div class="stat"><span>BELOW STABLE RANGE</span><strong id="alerts">—</strong><small>USI below 80</small></div>
+    <div class="stat"><span>SIMULATED TIME</span><strong id="simTime">0.0 s</strong><small>Fixed step: 0.25 s</small></div>
+  </section>
+  <div class="workspace">
+    <section class="panel map-panel">
+      <div class="panel-title"><div><h2>Multiverse plane</h2><p>Select a universe to inspect all 30 factors.</p></div><div class="legend"><span><i class="dot stable"></i>Stable</span><span><i class="dot warning"></i>Warning</span><span><i class="dot critical"></i>Unstable / critical</span></div></div>
+      <div class="canvas-wrap"><canvas id="map" width="1100" height="750" aria-label="Interactive two dimensional map of six universe circles"></canvas><div class="axis-label">X / Y DIMENSIONAL UNITS · Z = 0</div></div>
+      <div class="controls">
+        <button id="play" class="primary">▶ Play</button><button id="step">Step +0.25 s</button><button id="reset">↻ Reset</button>
+        <label>Speed <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option></select></label>
+        <label>Seed <input id="seed" type="number" value="42" min="0" max="4294967295"></label>
+      </div>
+      <div id="universeList" class="universe-list" aria-label="Select a universe"></div>
+    </section>
+    <aside class="panel inspector">
+      <div class="panel-title"><div><h2>Universe inspector</h2><p id="selectedProfile">—</p></div><span id="stateBadge" class="badge">—</span></div>
+      <div class="scoreline"><div><span class="muted">UNIVERSE STABILITY INDEX</span><div id="selectedScore" class="big">—</div><small id="trend">—</small></div><div class="gauge" id="gauge"><div><strong id="gaugeValue">—</strong><small> / 100</small></div></div></div>
+      <div id="categories" class="categories"></div>
+      <div class="section-divider"></div>
+      <h3>Stability history</h3>
+      <canvas id="history" width="640" height="200" aria-label="Selected universe stability trend chart"></canvas>
+      <div class="section-divider"></div>
+      <h3>Disturbance laboratory</h3>
+      <div class="event-controls"><select id="eventType" aria-label="Disturbance type"></select><button id="inject" class="primary">Inject event</button></div>
+      <p id="eventHint" class="help"></p>
+      <div id="eventLog" class="event-log" aria-live="polite"></div>
+    </aside>
+  </div>
+  <section class="panel factors-panel">
+    <div class="panel-title"><div><h2>30-factor telemetry</h2><p id="factorsSubtitle">—</p></div><button id="export">Export current snapshot (.csv)</button></div>
+    <div id="factorGrid" class="factor-grid"></div>
+  </section>
+  <section class="panel interactions-panel">
+    <div class="panel-title"><div><h2>Inter-universe interactions</h2><p>Pairwise distances, edge gap, resonance and modelled interference.</p></div></div>
+    <div class="table-scroll"><table><thead><tr><th>Pair</th><th>Centre distance (DU)</th><th>Edge gap (DU)</th><th>Resonance (%)</th><th>Proximity (%)</th><th>Interference (%)</th></tr></thead><tbody id="pairs"></tbody></table></div>
+  </section>
+  <footer>Phase 1 simulation · Fictional model using synthetic units and assumptions; not a scientific prediction of real universes.</footer>
+</main>
+<script type="module" src="./src/ui.js"></script>
+</body>
+</html>
