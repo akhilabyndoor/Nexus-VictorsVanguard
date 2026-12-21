@@ -1,6 +1,6 @@
 # NEXUS — 180-World 3D Multiverse Stability, AI Anomaly & Zero-Hour Command
 
-> **Operation: Doomsday · Stark Protocol (Problem Statement 01) & Project Zero Hour (Round 3)**  
+> **Operation: Doomsday · Stark Protocol (Problem Statement 01) & Project Zero Hour**  
 > **Team Victor's Vanguard** — Akhila Byndoor · Abhigna Bhat S · Bhuvan Ananth
 
 **NEXUS** is a dependency-free, real-time **3D multiverse stability, anomaly detection, collision forecasting, and resilient sensor-fusion platform**. Built in pure ES Modules with custom WebGL 3D shaders and off-thread Web Workers, NEXUS scales from the canonical **6-universe** model up to **180 distinct 3D worlds (16,110 simultaneously monitored universe pairs)** at interactive frame rates—requiring zero external npm packages, CDNs, databases, or API keys.
@@ -52,10 +52,10 @@
 
 ### Run Locally
 
-Open a terminal inside the `nexus-phase1` directory (`NEXUS_180_Worlds/nexus-phase1`):
+Open a terminal inside the `NEXUS` directory:
 
 ```bash
-cd nexus-phase1
+cd NEXUS
 
 # Run the automated test suite (28 tests across 7 test files)
 npm test
@@ -66,7 +66,7 @@ npm run dev
 
 > **Windows PowerShell Tip**: If PowerShell script execution policy blocks `npm.ps1`, invoke Node directly:
 > ```powershell
-> cd "c:\Operation Doomsday\NEXUS_180_Worlds\nexus-phase1"
+> cd "c:\Operation Doomsday\NEXUS"
 > node --test tests/simulation.test.js tests/galaxy.test.js tests/large_galaxy.test.js tests/normal_doom_modes.test.js tests/phase2_3.test.js tests/phase4.test.js tests/doom_protocol.test.js
 > node server.js
 > ```
@@ -105,7 +105,7 @@ The interface is organized into **three focused presentation tabs** plus a persi
 ## Project Architecture & File Map
 
 ```text
-NEXUS_180_Worlds/
+NEXUS/
    ├── index.html                  # 3-tab holographic command layout & persistent team banner
    ├── style.css                   # Glassmorphic dark theme, 3D gyro emblem & flow-state aurora styles
    ├── server.js                   # Dependency-free Node.js static HTTP server (port 3000)
