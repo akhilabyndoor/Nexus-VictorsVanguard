@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#030714">
+  <title>NEXUS — Stark Protocol | Victor's Vanguard</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<!-- FLOW-STATE AURORA & STREAMLINE BACKGROUND -->
+<div class="flow-backdrop" aria-hidden="true"></div>
+<canvas id="starCanvas" aria-hidden="true"></canvas>
+
+<!-- TOP COMMAND BAR (EXACTLY 3 PRESENTATION TABS) -->
+<header class="topbar">
+  <div class="brand">
+    <div class="holo-gyro" aria-hidden="true">
+      <span class="ring r1"></span>
+      <span class="ring r2"></span>
+      <span class="ring r3"></span>
+      <i class="core"></i>
+    </div>
+    <h1>NEXUS<span>.</span></h1>
+  </div>
+
+  <nav class="phase-tabs" aria-label="Main Navigation">
+    <button class="phase-tab active" data-view="galaxy">
+      <span class="pt-num">01 · SIMULATION</span>
+      <strong>3D Galaxy</strong>
+    </button>
+    <button class="phase-tab" data-view="universes">
+      <span class="pt-num">02 · TELEMETRY &amp; AI</span>
+      <strong>Universes</strong>
+      <em id="navRiskBadge" class="tab-pill" hidden>0</em>
+    </button>
+    <button class="phase-tab doom-tab" data-view="doom">
+      <span class="pt-num">03 · ZERO HOUR</span>
+      <strong>Doom Protocol</strong>
+      <em id="navDoomBadge" class="tab-pill lime" hidden>0</em>
+    </button>
+  </nav>
+
+  <!-- 4 KEY LIVE NUMBERS FOR JUDGES -->
+  <div class="metrics" aria-label="Live Summary">
+    <div class="metric"><span>UNIVERSES</span><strong id="count">—</strong></div>
+    <div class="metric"><span>MEAN STABILITY</span><strong id="meanStability" class="cyan">—</strong></div>
+    <div class="metric"><span>AI ANOMALIES</span><strong id="topAnomalies" class="purple">—</strong></div>
+    <div class="metric"><span id="forecastLabel">30s COLLISIONS</span><strong id="overlaps" class="red">0</strong></div>
+  </div>
+
+  <div class="top-actions">
+    <button id="randomizeBtn" class="glow-btn" title="Generate new random 3D galaxy">🎲 Randomize</button>
+    <button id="fullscreen" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+  </div>
+</header>
+
+<!-- Persistent team identity across all three dashboard tabs -->
+<section class="team-banner" aria-label="Hackathon team and team members">
+  <div class="team-identity">
+    <span class="team-symbol" aria-hidden="true">✦</span>
+    <strong>Victor's Vanguard</strong>
+  </div>
+  <ul class="team-members" aria-label="Team members">
+    <li>Akhila Byndoor</li>
+    <li>Abhigna Bhat S</li>
+    <li>Bhuvan Ananth</li>
+  </ul>
+  <span id="galaxyModeBadge" class="state-badge" hidden></span>
+</section>
+
+<!-- ===================================================================== -->
+<!-- TAB 1: 3D SPHERICAL GALAXY                                            -->
+<!-- ===================================================================== -->
+<main id="view-galaxy" class="atlas-stage">
+  <canvas id="map" aria-label="WebGL 3D spherical galaxy"></canvas>
+  <canvas id="overlay" aria-label="Interactive 3D spherical galaxy"></canvas>
+
+  <!-- MINIMAL FLOATING 3D VIEW CONTROLS -->
+  <div class="atlas-toolbar glass">
+    <button id="orbitToggle" aria-pressed="true">⟳ Orbit</button>
+    <button id="cubeToggle" aria-pressed="true">🌐 Sphere</button>
+    <button id="trailsToggle" aria-pressed="true">〰 Trails</button>
+    <button id="linksToggle" aria-pressed="true">☍ Links</button>
+    <button id="labelsToggle" aria-pressed="false">🏷 Labels</button>
+  </div>
+
+  <!-- FLOATING CHAOS & DISTURBANCE INJECTOR -->
+  <div class="random-lab glass card-3d">
+    <div class="lab-head">
+      <span class="micro">DISTURBANCE LAB</span>
+      <button id="chaosBurst" class="mini-accent">🌪️ Chaos Burst</button>
+    </div>
+    <div class="random-row">
+      <select id="randomEvent" aria-label="Disturbance"></select>
+      <button class="accent" id="randomInject">⚡ Inject</button>
+    </div>
+  </div>
+
+  <!-- CLEAN STATUS LEGEND -->
+  <div class="atlas-bottom">
+    <div class="legend glass">
+      <span><b class="stable"></b> Stable</span>
+      <span><b class="warning"></b> Warning</span>
+      <span><b class="critical"></b> Critical</span>
+      <span><b class="ai-dot"></b> AI Anomaly</span>
+      <span><b class="doom-dot"></b> Sensor Fusion</span>
+    </div>
+  </div>
+
+  <!-- CLEAN CAMERA CONTROLS -->
+  <div class="camera-tools glass" aria-label="Camera">
+    <button id="zoomIn" title="Zoom in">+</button>
+    <button id="zoomOut" title="Zoom out">−</button>
+    <button id="perspectiveView" title="3D View">3D</button>
+    <button id="resetView" title="Top View">⌂</button>
+  </div>
+</main>
+
+<!-- ===================================================================== -->
+<!-- TAB 2: UNIVERSES (STABILITY, AI ANOMALIES, COLLISIONS & 30 FACTORS)   -->
+<!-- ===================================================================== -->
+<section id="view-universes" class="phase-page" hidden>
+  <div class="page-inner">
+    <header class="page-hero">
+      <h2>Universe Intelligence &amp; 30-Factor Telemetry</h2>
+      <div class="hero-controls">
+        <select id="uniSelect" class="uni-picker" aria-label="Select universe"></select>
+        <button id="viewIn3DBtn">◎ Locate in 3D</button>
+        <button id="deployQuickFixBtn" class="accent">⚡ Deploy Best Fix</button>
+      </div>
+    </header>
+
+    <!-- 4 CORE CARDS FOR SELECTED UNIVERSE -->
+    <div id="uniKpiStrip" class="kpi-grid"></div>
+
+    <!-- CORE INTRINSIC PROPERTIES + ALL 30 FACTORS -->
+    <div class="section-banner">
+      <h3 id="uniPropsHeading">All Universe Properties &amp; 30 Factors</h3>
+    </div>
+    <div id="uniIntrinsicGrid" class="intrinsic-strip"></div>
+    <div id="uni30Grid" class="full-30-grid"></div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- TAB 3: DOOM PROTOCOL (CONFLICTING & CORRUPTED TELEMETRY — ROUND 3)    -->
+<!-- ===================================================================== -->
+<section id="view-doom" class="phase-page" hidden>
+  <div class="page-inner">
+    <header class="page-hero">
+      <h2>Doom Protocol · Conflicting &amp; Corrupted Telemetry</h2>
+      <div class="hero-controls">
+        <div class="mode-switch" role="group" aria-label="Pipeline mode">
+          <button id="modeAdaptedBtn" class="active">🛡️ After Adaptation (Sensor Fusion)</button>
+          <button id="modeRawBtn">⚠️ Before Adaptation (Raw Feed)</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- STEP 1 FOR DEMO: INJECT CRISIS -->
+    <div class="crisis-bar holo-card">
+      <div class="card-head">
+        <h3>Crisis Scenarios</h3>
+        <span id="doomStatusBadge" class="state-badge">Clean Telemetry</span>
+      </div>
+      <div class="crisis-buttons">
+        <button id="crisisDoomsdayBtn" class="doomsday-btn">☄ Doomsday Incursion · All Worlds</button>
+        <button id="crisisFullBtn" class="lime-btn">⚡ Launch Full Zero Hour Crisis</button>
+        <button id="crisisPhantomBtn">👻 False Alarm (Safe → Looks Critical)</button>
+        <button id="crisisMaskedBtn">🕶️ Masked Collision (Threat Hidden)</button>
+        <button id="crisisStormBtn">🌩️ 3-Sensor Conflict (Uncertainty)</button>
+        <button id="crisisClearBtn">✓ Restore Normal Galaxy</button>
+      </div>
+    </div>
+
+    <div id="doomActiveReadout" class="narrative-box" role="status"></div>
+    <!-- STEP 2 FOR DEMO: BEFORE VS AFTER SCORECARD -->
+    <div class="two-col-grid">
+      <article id="doomBeforeCard" class="holo-card tilt-card before-card">
+        <div class="card-head">
+          <h3>Before Adaptation (Trusts Raw Feed)</h3>
+          <span class="state-badge" style="color:#ff667a">Unadapted</span>
+        </div>
+        <div id="doomBeforeStats" class="margin-bars"></div>
+      </article>
+
+      <article id="doomAfterCard" class="holo-card tilt-card after-card">
+        <div class="card-head">
+          <h3>After Adaptation (Consensus + Physics Audit)</h3>
+          <span class="state-badge" style="color:#b7ff4a">Adapted</span>
+        </div>
+        <div id="doomAfterStats" class="margin-bars"></div>
+      </article>
+    </div>
+
+    <!-- STEP 3 FOR DEMO: 3-SENSOR DISCREPANCY PROOF -->
+    <article class="holo-card">
+      <div class="card-head">
+        <h3>Multi-Source Sensor Discrepancy Inspector</h3>
+        <select id="doomUniverseSelect" class="uni-picker" aria-label="Select universe"></select>
+      </div>
+      <p id="doomDiscrepancyNote" class="narrative-box">—</p>
+      <div id="doomSensorTriplet" class="sensor-tri-grid"></div>
+    </article>
+
+    <!-- STEP 4 FOR DEMO: CLEAR COMPARISON TABLE -->
+    <div class="monitor-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Universe</th>
+            <th>Injected Crisis</th>
+            <th>True USI (Simulation)</th>
+            <th>Raw USI (Before)</th>
+            <th>Adapted USI ± Uncertainty</th>
+            <th>Confidence</th>
+            <th>Before Adaptation</th>
+            <th>After Adaptation</th>
+          </tr>
+        </thead>
+        <tbody id="doomMatrixBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- COMPACT CLICK-TO-INSPECT DRAWER ON 3D GALAXY                          -->
+<!-- ===================================================================== -->
+<aside id="inspector" class="inspector glass" hidden aria-label="Quick universe card">
+  <div class="drawer-head">
+    <span id="selectedId" class="micro">—</span>
+    <button id="closeInspector" class="icon-btn" aria-label="Close">×</button>
+  </div>
+
+  <div class="universe-title">
+    <div class="identity">
+      <div class="mini-planet-wrap">
+        <canvas id="miniPlanet" width="128" height="128" aria-label="3D universe preview"></canvas>
+      </div>
+      <div>
+        <h2 id="selectedName">—</h2>
+        <p id="selectedProfile">—</p>
+      </div>
+    </div>
+    <span id="stateBadge" class="state-badge">—</span>
+  </div>
+
+  <div class="summary-card">
+    <div class="gauge" id="gauge"><div><strong id="gaugeValue">—</strong><span>USI</span></div></div>
+    <div>
+      <strong id="selectedScore" class="score">—</strong>
+      <div id="trend" class="trend">—</div>
+    </div>
+  </div>
+
+  <div class="profile-grid" id="profileGrid"></div>
+  <div id="categories" class="categories"></div>
+
+  <div class="event-controls">
+    <select id="eventType" aria-label="Disturbance"></select>
+    <button id="inject" class="accent">Inject</button>
+  </div>
+
+  <div class="focus-row">
+    <button id="focusView">◎ Zoom 3D</button>
+    <button id="openDeepDiag" class="accent">Full Telemetry ↗</button>
+  </div>
+</aside>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<!-- CLEAN BOTTOM SIMULATION BAR -->
+<footer class="transport">
+  <div class="control-group">
+    <button id="play" class="play">Ⅱ Pause</button>
+    <button id="step">Step</button>
+    <button id="reset">↻ Reset</button>
+  </div>
+
+  <div class="control-group settings">
+    <label>Speed
+      <select id="speed">
+        <option value="1">1×</option>
+        <option value="2" selected>2×</option>
+        <option value="5">5×</option>
+      </select>
+    </label>
+    <label>Worlds
+      <select id="population">
+        <option value="6">6</option>
+        <option value="18" selected>18</option>
+        <option value="30">30</option>
+        <option value="60">60</option>
+        <option value="90">90</option>
+        <option value="180">180</option>
+      </select>
+    </label>
+    <label class="transport-shield">
+      <input type="checkbox" id="transportAutoShield">
+      <span>🛡️ Stark Auto-Shield</span>
+    </label>
+  </div>
+
+  <div class="sim-clock">
+    <span id="runStatus" class="run-state running"><i></i> LIVE</span>
+    <strong id="simTime">0.00 s</strong>
+  </div>
+</footer>
+
+<script type="module" src="./src/ui.js"></script>
+</body>
+</html>
